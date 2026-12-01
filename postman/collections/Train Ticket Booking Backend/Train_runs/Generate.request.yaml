@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/trains/18625/runs/generate"
+method: POST
+headers:
+  x-user-id: "{{adminId}}"
+order: 6000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/trains/18625/runs?from=2026-12-01&to=2027-06-01"
+method: GET
+queryParams:
+  from: 2026-12-01
+  to: 2027-06-01
+order: 5000
