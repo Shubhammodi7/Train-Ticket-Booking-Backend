@@ -1,3 +1,5 @@
+import { RunService } from "./modules/runs/run.service";
+import { RunRepository } from "./modules/runs/run.repository";
 import { ScheduleController } from "./modules/schedules/schedule.controller";
 import { ScheduleService } from "./modules/schedules/schedule.service";
 import { ScheduleRepository } from "./modules/schedules/schedule.repository";
@@ -17,6 +19,7 @@ import { ClassController } from "./modules/classes/class.controller";
 import { CoachRepository } from "./modules/coaches/coach.repository";
 import { CoachService } from "./modules/coaches/coach.service";
 import { CoachController } from "./modules/coaches/coach.controller";
+import { RunController } from "./modules/runs/run.controller";
 
 const passengerRepository = new PassengerRepository();
 const passengerService = new PassengerService(passengerRepository);
@@ -46,6 +49,15 @@ const scheduleRepository = new ScheduleRepository();
 const scheduleService = new ScheduleService(scheduleRepository, trainService);
 const scheduleController = new ScheduleController(scheduleService);
 
+const runRepository = new RunRepository();
+const runService = new RunService(
+  runRepository,
+  trainService,
+  scheduleService,
+  coachService,
+);
+const runController = new RunController(runService);
+
 export const container = {
   passengerService,
   passengerController,
@@ -59,4 +71,6 @@ export const container = {
   coachController,
   scheduleService,
   scheduleController,
+  runService,
+  runController,
 };

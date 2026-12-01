@@ -9,6 +9,7 @@ import { createTrainRouter } from "./modules/trains/train.route";
 import { createClassRouter } from "./modules/classes/class.route";
 import { createCoachRouter } from "./modules/coaches/coach.route";
 import { createScheduleRouter } from "./modules/schedules/schedule.route";
+import { createRunRouter } from "./modules/runs/run.route";
 
 export const app = express();
 
@@ -34,5 +35,7 @@ app.use(
   "/api/trains/:number/schedule",
   createScheduleRouter(container.scheduleController),
 );
+
+app.use("/api/trains/:number/runs", createRunRouter(container.runController));
 
 app.use(errorHandler);
