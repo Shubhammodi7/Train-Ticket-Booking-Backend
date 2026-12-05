@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/api/trains/18625/runs/generate"
+url: "{{baseUrl}}/api/trains/12345/runs/generate"
 method: POST
 headers:
   x-user-id: "{{adminId}}"

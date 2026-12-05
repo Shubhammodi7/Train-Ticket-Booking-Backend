@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/fares/quote?train=12024&from=PNBE&to=ASN&class=cc"
+method: GET
+queryParams:
+  train: "12024"
+  from: PNBE
+  to: ASN
+  class: cc
+order: 3000

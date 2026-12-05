@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/fares/cc"
+method: PUT
+headers:
+  x-user-id: "{{adminId}}"
+body:
+  type: json
+  content: "{\r\n    \"multiplierPct\": 210\r\n}"
+order: 1000
