@@ -14,7 +14,8 @@
     "seed:classes": "tsx scripts/seed_class.ts",
     "seed:coaches": "tsx scripts/seed_coaches.ts",
     "seed:schedules": "tsx scripts/seed_schedules.ts",
-    "generate:runs": "tsx scripts/generate_runs.ts"
+    "generate:runs": "tsx scripts/generate_runs.ts",
+    "seed:fare": "tsx scripts/seed_fare.ts"
   },
   "keywords": [],
   "author": "",

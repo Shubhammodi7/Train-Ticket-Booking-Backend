@@ -1,3 +1,6 @@
+import { FareController } from "./modules/fares/fare.controller";
+import { FareService } from "./modules/fares/fare.service";
+import { FareRepository } from "./modules/fares/fare.repository";
 import { RunService } from "./modules/runs/run.service";
 import { RunRepository } from "./modules/runs/run.repository";
 import { ScheduleController } from "./modules/schedules/schedule.controller";
@@ -20,6 +23,13 @@ import { CoachRepository } from "./modules/coaches/coach.repository";
 import { CoachService } from "./modules/coaches/coach.service";
 import { CoachController } from "./modules/coaches/coach.controller";
 import { RunController } from "./modules/runs/run.controller";
+import { FareCalculator } from "./modules/fares/fare.calculator";
+import {
+  ClassMultiplierRule,
+  DistanceChargeRule,
+  GstRule,
+} from "./modules/fares/fare.rules";
+import { env } from "./config/env";
 
 const passengerRepository = new PassengerRepository();
 const passengerService = new PassengerService(passengerRepository);
@@ -58,6 +68,21 @@ const runService = new RunService(
 );
 const runController = new RunController(runService);
 
+const fareCalculator = new FareCalculator([
+  new DistanceChargeRule(env.BASE_FARE_PAISE_PER_KM),
+  new ClassMultiplierRule(),
+  new GstRule(env.GST_PERCENT),
+]);
+const fareRepository = new FareRepository();
+const fareService = new FareService(
+  fareRepository,
+  trainService,
+  classService,
+  coachService,
+  fareCalculator,
+);
+const fareController = new FareController(fareService);
+
 export const container = {
   passengerService,
   passengerController,
@@ -73,4 +98,6 @@ export const container = {
   scheduleController,
   runService,
   runController,
+  fareService,
+  fareController,
 };
